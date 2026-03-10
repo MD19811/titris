@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+    <meta charset="UTF-8">
+    <title>Titris</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Press+Start+2P&display=swap" rel="stylesheet">
+    <style>
+        body {
+            background: #050510;
+            color: #fff;
+            font-family: 'Orbitron', sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            overflow: hidden;
+        }
+
+        #game-container {
+            display: flex;
+            gap: 30px;
+            align-items: flex-start;
+            padding: 20px;
+            background-color: #04082f;
+            box-shadow: 0 0 30px rgba(0, 212, 255, 0.2);
+            border: 1px solid #00D4FF;
+        }
+
+        /* Afbeeldingssectie */
+        #image-wrapper {
+            position: relative;
+            width: 600px;
+            height: 600px;
+            border: 2px solid #fff;
+            background: #111;
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+        }
+
+        #target-image {
+            height: 100%;
+            width: auto;
+            object-fit: contain;
+        }
+
+        #mask-canvas {
+            position: absolute;
+            top: 0;
+            left: 0;
+            z-index: 2;
+        }
+
+        /* Knoppen Container */
+        #button-container {
+            display: none;
+            position: absolute;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 10;
+            gap: 15px;
+        }
+
+        #fullscreen-btn, #new-girl-btn {
+            padding: 12px 24px;
+            background: #00FF2A;
+            color: #000;
+            border: 2px solid #fff;
+            font-family: 'Orbitron', sans-serif;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 0 15px #00FF2A;
+            text-transform: uppercase;
+            transition: 0.2s;
+        }
+
+        #fullscreen-btn:hover, #new-girl-btn:hover {
+            background: #fff;
+            box-shadow: 0 0 25px #fff;
+        }
+
+        /* Speelveld */
+        canvas#tetris {
+            border: 2px solid #00D4FF;
+            background-color: #000;
+            width: 300px;
+            height: 600px;
+            box-shadow: 0 0 15px rgba(0, 212, 255, 0.4);
+        }
+
+        #sidebar {
+            width: 180px;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .panel {
+            border: 1px solid #00D4FF;
+            background: #0a0a15;
+            padding: 15px;
+            box-shadow: inset 0 0 10px rgba(0, 212, 255, 0.1);
+        }
+
+        .panel-title {
+            font-size: 12px;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            color: #00D4FF;
+            letter-spacing: 1px;
+        }
+
+        #next-canvas {
+            background: #000;
+            border: 1px solid #1a1a30;
+        }
+
+        .stats {
+            font-size: 32px;
+            font-weight: bold;
+            color: #FF1725;
+            text-shadow: 0 0 10px #FF1725;
+        }
+
+        .controls {
+            font-size: 11px;
+            color: #888;
+            line-height: 1.6;
+        }
+
+        .logo-small {
+            margin-top: 10px;
+            border: 1px solid #333;
+        }
+    </style>
+</head>
+<body>
+
+<div id="game-container">
+    <div id="image-wrapper">
+        <img id="target-image" src="" alt="Beloning">
+        <canvas id="mask-canvas" width="600" height="600"></canvas>
+        <div id="button-container">
+            <button id="fullscreen-btn">Fullscreen</button>
+            <button id="new-girl-btn">New Girl</button>
+        </div>
+    </div>
+
+    <div id="tetris-container">
+        <canvas id="tetris" width="240" height="480"></canvas>
+    </div>
+
+    <div id="sidebar">
+        <div class="panel">
+            <div class="panel-title">Next</div>
+            <canvas id="next-canvas" width="80" height="80"></canvas>
+        </div>
+
+        <div class="panel">
+            <div class="panel-title">Lines</div>
+            <div class="stats"><span id="lines">0</span></div>
+        </div>
+
+        <div class="controls panel">
+            <div class="panel-title">Controls</div>
+             ⬅️ ➡️ Bewegen<br>
+		               ⬆️ Draaien<br>
+		               ⬇️ Vallen
+        </div>
+
+        <img src="images/logo.jpg" class="logo-small" width="150" height="150">
+    </div>
+</div>
+
+<script src="tetris.js"></script>
+</body>
+</html>
