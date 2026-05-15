@@ -11,7 +11,7 @@ const btnContainer = document.getElementById('button-container');
 
 // Foto configuratie
 const IMAGE_FOLDER = "https://md19811.github.io/Manillen/randomM/";
-const TOTAL_IMAGES = 102;
+const TOTAL_IMAGES = 200;
 const GOAL_LINES = 30;
 
 // Game instellingen
